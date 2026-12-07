@@ -1,0 +1,44 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: QEw/llZ2phjxoMguyoyQrXxzx619kBK6JCDaAh5B+ow=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: bpd+oNlSpOajmhkOJ6n43GyAwpOZ0j5ibZ906Ahdodk=
+
+Name: assets/p1.png
+SHA-256-Digest: e+Ztqjgx52FBr/d/e2QA8Aa4AJqRWqL4ZIadil0fnb0=
+
+Name: assets/p2.png
+SHA-256-Digest: d46nf7jI6fTux1fh4Sg040sPCBcmj7AmfLvNyzH0kic=
+
+Name: assets/p3.png
+SHA-256-Digest: /hTu5f808u5Fs2V9IHQtwY7zctVOBtXFLJeR9rLdf/c=
+
+Name: assets/p4.png
+SHA-256-Digest: FQ/JhrRYith2UpfWbpDD/JAIIm+F4Wf6IyYY0a+F8WE=
+
+Name: assets/tap.mp3
+SHA-256-Digest: VImxja/roL4tEk6SqwpyG6kpwov5FSjSdzLT41kGbK0=
+
+Name: classes.dex
+SHA-256-Digest: hr0R1x1lHKneY6m+PYWXqbJk287SS5zaOEBHfPdVqK8=
+
+Name: res/mipmap-hdpi-v4/ic_launcher.png
+SHA-256-Digest: UqaAi8/H9JChbyWa0IbFrd7d2N5G00R3KNbUt+puPmc=
+
+Name: res/mipmap-mdpi-v4/ic_launcher.png
+SHA-256-Digest: tiG5vr9D3Qfzs3a8UgRjWKl4Y1W9jAGkQ9HWJK6A15U=
+
+Name: res/mipmap-xhdpi-v4/ic_launcher.png
+SHA-256-Digest: igPeFnpx53nXLyF2L1LT36BcOX3TaIIUzgW/AjtKaaw=
+
+Name: res/mipmap-xxhdpi-v4/ic_launcher.png
+SHA-256-Digest: qyTEkoFMs3GTudoC/PXBYH75sUyMg4T5HBuKJ9/DBqA=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher.png
+SHA-256-Digest: 87F+ahE0KBR9Fk7ODTfHMg4BUmxp/DKwcq/l4EJlZok=
+
+Name: resources.arsc
+SHA-256-Digest: WnhTzsUhHRWU59HJadC3B6IH90CcJXbgDjsdP9s0OmQ=
+

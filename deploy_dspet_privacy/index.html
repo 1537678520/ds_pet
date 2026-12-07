@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS_pet 隐私政策</title>
+<style>
+  :root{
+    --ink:#0f2a4a;
+    --sub:#5b7291;
+    --line:#e3ecf7;
+    --bg:#f6f9ff;
+    --accent:#1e6fff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:16px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px 72px}
+  header{
+    background:linear-gradient(160deg,#0f2a4a 0%,#1b4f8f 60%,#1e6fff 100%);
+    color:#fff;
+    padding:52px 20px 44px;
+    margin-bottom:36px;
+  }
+  header .inner{max-width:780px;margin:0 auto}
+  header h1{
+    margin:0 0 10px;
+    font-size:30px;
+    letter-spacing:.5px;
+    font-weight:700;
+  }
+  header .sub{
+    font-size:13px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    opacity:.82;
+    font-weight:500;
+  }
+  header .meta{
+    margin-top:22px;
+    padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.22);
+    font-size:13px;
+    opacity:.9;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 28px;
+  }
+  .lead{
+    background:#fff;
+    border-radius:14px;
+    padding:22px 24px;
+    margin-bottom:30px;
+    box-shadow:0 2px 14px rgba(15,42,74,.06);
+    font-size:15px;
+  }
+  .lead strong{color:var(--accent)}
+  h2{
+    font-size:19px;
+    margin:40px 0 14px;
+    padding-left:13px;
+    border-left:4px solid var(--accent);
+    line-height:1.4;
+    font-weight:700;
+  }
+  h3{
+    font-size:15.5px;
+    margin:22px 0 8px;
+    color:#16375c;
+    font-weight:600;
+  }
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:7px 0}
+  .card{
+    background:#fff;
+    border-radius:14px;
+    padding:6px 24px 18px;
+    margin:16px 0;
+    box-shadow:0 2px 14px rgba(15,42,74,.05);
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+    font-size:14px;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 2px 14px rgba(15,42,74,.05);
+  }
+  th,td{
+    padding:12px 14px;
+    text-align:left;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{
+    background:#eef5ff;
+    font-weight:600;
+    color:#16375c;
+    white-space:nowrap;
+  }
+  tr:last-child td{border-bottom:none}
+  .tag{
+    display:inline-block;
+    padding:1px 9px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+    line-height:1.7;
+  }
+  .tag.no{background:#e8f7ee;color:#1a7f45}
+  .tag.local{background:#eaf1ff;color:#1e6fff}
+  .tag.ask{background:#fff4e0;color:#a06400}
+  .note{
+    border-left:3px solid var(--accent);
+    background:#eef5ff;
+    padding:12px 16px;
+    border-radius:0 10px 10px 0;
+    font-size:14.5px;
+    margin:16px 0;
+  }
+  .kv{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    gap:6px 14px;
+    font-size:14.5px;
+    margin:12px 0;
+  }
+  .kv b{color:var(--sub);font-weight:500}
+  footer{
+    margin-top:52px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    font-size:13px;
+    color:var(--sub);
+    text-align:center;
+  }
+  a{color:var(--accent);text-decoration:none;word-break:break-all}
+  a:hover{text-decoration:underline}
+  @media (max-width:520px){
+    body{font-size:15px}
+    header{padding:40px 18px 34px}
+    header h1{font-size:25px}
+    .wrap{padding:0 16px 56px}
+    th,td{padding:10px 11px;font-size:13px}
+    .kv{grid-template-columns:1fr;gap:2px}
+    .kv b{margin-top:8px}
+  }
+  .lang{display:flex;gap:6px;justify-content:flex-end;margin-bottom:14px}
+  .lang a{font-size:12px;padding:4px 12px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.3)}
+  .lang a.on{background:rgba(255,255,255,.95);color:var(--ink);font-weight:600;border-color:transparent}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="lang"><a href="index.html" class="on">中文</a><a href="en.html">English</a></div>
+    <div class="sub">DS secondary blue fish</div>
+    <h1>DS_pet 隐私政策</h1>
+    <div class="meta">
+      <span>生效日期：2025年11月30日</span>
+      <span>最近更新：2025年11月30日</span>
+      <span>版本：2.1</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="lead">
+    <p><strong>一句话概括：DS_pet 不联网、不收集、不上传你的任何个人信息。</strong></p>
+    <p>本应用是一款运行在本地的桌面宠物（桌宠）工具。它的全部功能——动画播放、点击互动、音效、位置拖动、主题切换——都在你的手机本地完成。我们既不运营任何服务器，也没有任何数据回传通道。</p>
+  </div>
+
+  <h2>一、我们如何对待你的信息</h2>
+
+  <h3>1.1 我们不收集的信息</h3>
+  <p>以下类型的信息，DS_pet <b>完全不收集、不读取、不存储、不上传</b>：</p>
+  <div class="card">
+    <ul>
+      <li>姓名、手机号、邮箱、身份证号等任何身份信息</li>
+      <li>通讯录、通话记录、短信内容</li>
+      <li>相册、照片、视频、麦克风录音、摄像头画面</li>
+      <li>精确或粗略地理位置（GPS、基站、Wi-Fi 定位）</li>
+      <li>设备唯一标识符（IMEI、MAC 地址、Android ID、OAID、广告标识符）</li>
+      <li>剪贴板内容、输入法输入记录、按键记录</li>
+      <li>已安装应用列表、应用使用时长、使用行为统计</li>
+      <li>账号、密码或任何登录凭据（本应用无登录功能）</li>
+    </ul>
+  </div>
+
+  <h3>1.2 我们不申请的敏感权限</h3>
+  <p>DS_pet 的安装包中<b>不包含</b>以下权限声明，因此从系统层面就无法访问对应的数据：</p>
+  <div class="card">
+    <table>
+      <tr><th>权限</th><th>是否申请</th></tr>
+      <tr><td>网络访问（INTERNET）</td><td><span class="tag no">未申请</span></td></tr>
+      <tr><td>读取/写入外部存储</td><td><span class="tag no">未申请</span></td></tr>
+      <tr><td>位置信息</td><td><span class="tag no">未申请</span></td></tr>
+      <tr><td>相机 / 麦克风</td><td><span class="tag no">未申请</span></td></tr>
+      <tr><td>通讯录 / 短信 / 通话记录</td><td><span class="tag no">未申请</span></td></tr>
+      <tr><td>读取设备标识（电话状态）</td><td><span class="tag no">未申请</span></td></tr>
+      <tr><td>查询已安装应用列表</td><td><span class="tag no">未申请</span></td></tr>
+      <tr><td>读取剪贴板</td><td><span class="tag no">未申请</span></td></tr>
+    </table>
+  </div>
+  <div class="note">
+    <b>关于“无网络权限”的说明：</b>本应用未声明 INTERNET 权限，这意味着操作系统在内核层面禁止本应用发起任何网络连接。即使应用代码中出现联网意图，系统也会直接拒绝。这是本应用“零数据外泄”的技术保证。
+  </div>
+
+  <h2>二、应用中实际申请的权限及用途</h2>
+  <p>DS_pet 仅申请以下四项权限，全部用于实现桌面宠物的核心显示功能，且均需你主动授权：</p>
+
+  <table>
+    <tr>
+      <th>权限名称</th>
+      <th>用途说明</th>
+      <th>数据流向</th>
+    </tr>
+    <tr>
+      <td><b>悬浮窗权限</b><br><span style="font-size:12px;color:#8497ad">SYSTEM_ALERT_WINDOW</span></td>
+      <td>将桌宠形象显示在其他应用的上层，使桌宠能够常驻桌面、随你拖动并在任意界面与你互动。这是本应用最核心的功能，若拒绝授予，桌宠将无法显示。</td>
+      <td><span class="tag local">仅本地</span><br>不采集屏幕内容</td>
+    </tr>
+    <tr>
+      <td><b>前台服务</b><br><span style="font-size:12px;color:#8497ad">FOREGROUND_SERVICE<br>FOREGROUND_SERVICE_SPECIAL_USE</span></td>
+      <td>以常驻通知的方式保持桌宠运行，防止系统在后台清理进程导致桌宠消失。你可在通知栏随时查看运行状态并停止。</td>
+      <td><span class="tag local">仅本地</span></td>
+    </tr>
+    <tr>
+      <td><b>通知权限</b><br><span style="font-size:12px;color:#8497ad">POST_NOTIFICATIONS</span></td>
+      <td>展示前台服务所需的常驻通知（Android 13 及以上系统要求）。通知内容仅为“桌宠正在运行”，不含任何个人信息。</td>
+      <td><span class="tag local">仅本地</span></td>
+    </tr>
+  </table>
+
+  <div class="note">
+    <b>重要说明：</b>悬浮窗权限仅用于“向上层绘制桌宠动画”。本应用<b>不具备</b>、也<b>未使用</b>任何屏幕读取、屏幕录制、无障碍服务（Accessibility Service）或输入监听能力，无法获知你在其他应用中的任何操作内容。
+  </div>
+
+  <h2>三、本地存储的数据</h2>
+  <p>为了让你的使用偏好得到保留，DS_pet 会在设备内部保存少量配置项，存储位置为应用私有目录（其他应用无法访问，卸载应用即自动清除）：</p>
+
+  <div class="card">
+    <div class="kv">
+      <b>存储方式</b><span>Android 私有 SharedPreferences（文件名为 <code>dspet</code>），不写入外部存储卡</span>
+      <b>存储内容</b><span>桌宠开关状态、界面主题偏好、音量与音效开关等纯功能性设置</span>
+      <b>是否加密</b><span>随应用沙箱隔离，其他应用无法读取</span>
+      <b>是否上传</b><span>否。本应用无网络能力，数据永不离开你的设备</span>
+      <b>如何删除</b><span>在系统设置中“清除数据”，或直接卸载应用，数据立即永久删除</span>
+    </div>
+  </div>
+
+  <p>上述数据<b>不包含</b>任何可识别你个人身份的信息，且仅用于恢复你上次的使用状态。</p>
+
+  <h2>四、第三方服务与共享</h2>
+  <p>DS_pet <b>不集成任何第三方 SDK</b>，具体包括：</p>
+  <div class="card">
+    <ul>
+      <li>无广告 SDK（如穿山甲、优量汇、AdMob 等）</li>
+      <li>无统计分析 SDK（如友盟、神策、Firebase Analytics、Bugly 等）</li>
+      <li>无推送 SDK（如极光推送、个推、厂商推送通道等）</li>
+      <li>无社交分享、支付、地图、登录类 SDK</li>
+    </ul>
+    <p style="margin-top:14px;margin-bottom:4px">因此，<b>我们不会向任何第三方出售、出租、交换或以其他方式共享你的信息</b>，也不存在任何形式的数据出境传输。</p>
+  </div>
+
+  <h2>五、未成年人保护</h2>
+  <p>DS_pet 是一款本地桌面装饰工具，不面向未成年人收集任何信息，也不含任何社交、付费、广告或内容分发功能。由于本应用完全不收集个人信息，未成年人可在监护人指导下安心使用。</p>
+  <p>若监护人发现存在任何需要我们协助处理的情况，可通过本政策末尾的联系方式与我们取得联系。</p>
+
+  <h2>六、你的权利</h2>
+  <p>由于本应用不收集、不存储你的个人信息，以下权利在技术上天然得到保障：</p>
+  <div class="card">
+    <table>
+      <tr><th>权利</th><th>如何行使</th></tr>
+      <tr><td><b>知情权</b></td><td>本页面已完整披露应用的全部权限与数据处理方式</td></tr>
+      <tr><td><b>撤回授权</b></td><td>随时在「系统设置 → 应用 → DS_pet → 权限」中关闭悬浮窗或通知权限，桌宠功能将相应停止</td></tr>
+      <tr><td><b>删除数据</b></td><td>在「系统设置 → 应用 → DS_pet → 存储」中点击“清除数据”，或在应用内点击“停止”并卸载，所有本地配置立即删除</td></tr>
+      <tr><td><b>退出使用</b></td><td>直接卸载本应用即可，我们不保留任何与你设备关联的记录</td></tr>
+      <tr><td><b>拒绝权</b></td><td>你可以拒绝任意一项权限申请，应用不会因此收集你的其他信息</td></tr>
+    </table>
+  </div>
+
+  <h2>七、数据安全</h2>
+  <p>我们通过以下方式保障安全：</p>
+  <ul>
+    <li><b>架构层面：</b>不采集敏感数据、不联网，从根源上消除泄露风险</li>
+    <li><b>系统层面：</b>所有配置存储于应用私有沙箱，受 Android 权限模型保护</li>
+    <li><b>权限最小化：</b>仅申请功能必需的四项权限，遵循最小必要原则</li>
+    <li><b>无后台数据通道：</b>应用内不含任何网络请求代码，不存在隐蔽传输的可能</li>
+  </ul>
+
+  <h2>八、政策更新</h2>
+  <p>若本政策发生变更，我们会在应用内及本页面同步更新，并修改页面顶部的“最近更新”日期。若涉及权限范围或数据处理方式的实质性变化，将在应用更新说明中显著提示，并在你重新授权后方才生效。</p>
+  <p>建议你在每次应用更新后回顾本页面，以了解最新的隐私保护措施。</p>
+
+  <h2>九、联系我们</h2>
+  <p>如果你对本政策有任何疑问、意见或投诉，欢迎通过以下方式联系开发者：</p>
+  <div class="card">
+    <div class="kv">
+      <b>应用名称</b><span>DS_pet</span>
+      <b>包名</b><span>com.dsfish.pet</span>
+      <b>开发者</b><span>lorelai</span>
+      <b>联系邮箱</b><span><a href="mailto:3580994038@qq.com">3580994038@qq.com</a></span>
+      <b>响应时限</b><span>收到反馈后 15 个工作日内答复</span>
+    </div>
+  </div>
+
+  <div class="note">
+    如你在提交应用市场隐私审核时需要补充说明，可直接引用本页第一条与第二条内容——本应用<b>无 INTERNET 权限、无第三方 SDK、无个人信息收集行为</b>，属于典型的“纯本地离线工具类应用”。
+  </div>
+
+  <footer>
+    <p>本隐私政策的最终解释权归开发者 lorelai 所有。</p>
+    <p>© 2025 lorelai · DS_pet · DS secondary blue fish</p>
+  </footer>
+
+</div>
+</body>
+</html>

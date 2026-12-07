@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#101a2b" name="theme-color"/>
+<title>DS Pet — 桌面悬浮宠物 / Desktop Companion</title>
+<style>
+:root{--bg:#0c1422;--panel:#121f32;--panel2:#172840;--line:rgba(164,193,231,.13);--text:#edf4ff;--muted:#91a4bf;--blue:#73aaff;--cyan:#64d7d0;--pink:#ff9fca;--shadow:0 24px 70px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 5%,rgba(57,111,177,.18),transparent 34%),radial-gradient(ellipse at 10% 35%,rgba(67,183,181,.08),transparent 30%),var(--bg);color:var(--text);font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}button{font:inherit}.shell{max-width:1240px;margin:auto;padding:26px 34px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:54px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}.brand img{width:42px;height:42px;object-fit:contain;border-radius:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;font-weight:600;margin-top:-3px}.nav{display:flex;gap:28px;color:var(--muted);font-size:13px}.nav a{color:inherit;text-decoration:none;transition:.2s}.nav a:hover{color:white}.version{border:1px solid var(--line);padding:8px 13px;border-radius:99px;color:#b9cbe4;font-size:12px;background:rgba(255,255,255,.035)}.top-actions{display:flex;align-items:center;gap:9px}.lang-btn{border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:#dce9fb;background:rgba(255,255,255,.045);font-size:12px;font-weight:700;cursor:pointer}.lang-btn:hover{border-color:rgba(115,170,255,.55);color:white}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;min-height:460px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;letter-spacing:.18em;font-weight:800;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan)}h1{font-size:clamp(42px,6vw,72px);line-height:1.05;letter-spacing:-.055em;margin:20px 0 18px;font-weight:850}.gradient{background:linear-gradient(105deg,#f1f7ff 15%,#8ebcff 58%,#73ddd4);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);font-size:16px;max-width:490px;line-height:1.9}.hero-actions{display:flex;gap:12px;margin-top:28px}.btn{border:0;border-radius:13px;padding:12px 19px;font-weight:750;font-size:13px;cursor:pointer}.btn-primary{background:linear-gradient(120deg,#83b6ff,#66d8d0);color:#102034;box-shadow:0 10px 30px rgba(100,190,220,.2)}.btn-ghost{background:rgba(255,255,255,.045);border:1px solid var(--line);color:#dce9fb}.hero-note{margin-top:20px;color:#748ba9;font-size:11px}.showcase{position:relative;min-height:420px;border:1px solid rgba(156,193,235,.18);border-radius:30px;overflow:hidden;background:linear-gradient(145deg,rgba(28,49,76,.95),rgba(14,26,44,.95));box-shadow:var(--shadow)}.showcase:before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;background:rgba(95,160,230,.14);filter:blur(50px);left:24%;top:8%}.window-top{height:45px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 17px;gap:7px;position:relative;z-index:1}.dot{width:7px;height:7px;border-radius:50%;background:#68809e}.window-label{margin-left:9px;color:#8fa5c2;font-size:10px;letter-spacing:.12em}.desktop{height:320px;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(29,55,82,.3),rgba(9,19,33,.25))}.desktop:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(131,180,230,.35),transparent)}.desktop-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(180,210,245,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(180,210,245,.035) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(transparent,#000)}.desktop-pet{position:absolute;width:220px;height:245px;object-fit:contain;left:50%;top:38px;transform:translateX(-50%);filter:drop-shadow(0 18px 28px rgba(0,0,0,.28));animation:float 3.8s ease-in-out infinite}.pet-glow{position:absolute;width:180px;height:42px;left:50%;bottom:25px;transform:translateX(-50%);background:rgba(97,181,222,.18);filter:blur(25px);border-radius:50%}.float-tag{position:absolute;padding:8px 11px;border:1px solid rgba(169,206,245,.16);background:rgba(13,27,45,.82);border-radius:10px;color:#c8d9ef;font-size:10px;backdrop-filter:blur(10px)}.tag-left{left:18px;top:40px}.tag-right{right:18px;bottom:54px}.tag-right b{color:var(--cyan)}.desktop-bottom{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:#8299b7;font-size:10px}.live{display:flex;align-items:center;gap:7px}.live i{width:6px;height:6px;border-radius:50%;background:#6ed7b2;box-shadow:0 0 12px #6ed7b2}.mini-status{display:flex;gap:15px}.mini-status span{color:#c1d2e8}.section{margin-top:80px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.kicker{color:var(--cyan);font-size:10px;letter-spacing:.18em;font-weight:800}.section h2{font-size:28px;letter-spacing:-.03em;margin:8px 0 0}.section-desc{color:var(--muted);font-size:13px;max-width:420px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:linear-gradient(145deg,rgba(24,42,65,.88),rgba(16,29,47,.9));border:1px solid var(--line);border-radius:18px;padding:22px;min-height:160px}.feature-icon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:rgba(113,174,255,.12);color:#8dbbff;font-size:17px;margin-bottom:16px}.feature h3{font-size:14px;margin:0 0 7px}.feature p{font-size:12px;color:var(--muted);margin:0;line-height:1.8}.settings-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px}.settings-card,.preview-card{border:1px solid var(--line);background:rgba(18,31,50,.88);border-radius:20px;padding:23px}.card-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.card-title h3{margin:0;font-size:15px}.pill{font-size:10px;color:var(--cyan);background:rgba(100,215,208,.1);padding:5px 9px;border-radius:99px}.setting-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}.setting-name{font-size:12px;color:#dbe7f7}.setting-sub{font-size:10px;color:#7f94b1;margin-top:3px}.switch{width:34px;height:19px;border-radius:99px;background:#31506c;padding:3px;display:flex;justify-content:flex-end}.switch:after{content:"";width:13px;height:13px;border-radius:50%;background:#8fe3dc}.range{width:112px;height:4px;background:#29425f;border-radius:9px;position:relative}.range:before{content:"";display:block;width:68%;height:100%;background:linear-gradient(90deg,#82b6ff,#68d8d0);border-radius:9px}.range:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#d9f7f5;left:65%;top:50%;transform:translateY(-50%)}.theme-options{display:flex;gap:8px}.theme-swatch{width:28px;height:22px;border-radius:7px;border:1px solid rgba(255,255,255,.2)}.sw-dark{background:#101a2b}.sw-light{background:#e9f1fb}.preview-stage{height:210px;border-radius:14px;background:radial-gradient(ellipse at center,rgba(84,151,205,.2),transparent 60%),#0c1728;display:grid;place-items:center;position:relative;overflow:hidden}.preview-stage img{height:190px;width:190px;object-fit:contain;filter:drop-shadow(0 10px 15px #0006)}.preview-caption{display:flex;justify-content:space-between;margin-top:13px;color:#91a6c2;font-size:10px}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.pose{border:1px solid var(--line);background:rgba(20,35,56,.8);border-radius:17px;text-align:center;padding:15px 10px 13px}.pose img{width:100%;height:118px;object-fit:contain}.pose strong{display:block;font-size:11px;margin-top:7px}.pose span{font-size:10px;color:#8196b3}.footer{margin-top:76px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#7186a2;font-size:10px}.footer b{color:#b7c9e0;letter-spacing:.12em}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-9px)}}
+@media(max-width:850px){.shell{padding:20px 20px 40px}.nav{display:none}.hero{grid-template-columns:1fr;gap:30px}.hero{min-height:0}.showcase{min-height:380px}.feature-grid{grid-template-columns:repeat(2,1fr)}.settings-layout{grid-template-columns:1fr}.section{margin-top:60px}}
+@media(max-width:520px){.shell{padding:16px 15px 32px}.topbar{margin-bottom:35px}.version{font-size:10px}.hero{gap:24px}h1{font-size:47px}.lead{font-size:14px}.hero-actions{flex-wrap:wrap}.showcase{min-height:350px;border-radius:22px}.desktop{height:270px}.desktop-pet{width:190px;height:215px;top:28px}.tag-left{left:10px;top:20px}.tag-right{right:10px;bottom:32px}.feature-grid{grid-template-columns:1fr}.feature{min-height:0}.gallery{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-desc{margin-top:10px}.footer{gap:15px;flex-direction:column}}
+
+.footer{flex-wrap:wrap}.legal-line{width:100%;text-align:center;color:#7186a2;font-size:10px;margin-top:8px}.legal-line a{color:#9eb8d8;text-decoration:none}.legal-line a:hover{color:#fff;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+<div class="brand"><img alt="DS Pet 图标" src="assets/app-icon.png"/><div>DS PET<small>DESKTOP COMPANION</small></div></div>
+<nav class="nav"><a data-i18n="navFeatures" href="#features">功能特色</a><a data-i18n="navSettings" href="#settings">控制面板</a><a data-i18n="navGallery" href="#poses">宠物图鉴</a></nav>
+<div class="top-actions"><button aria-label="Switch language" class="lang-btn" id="langToggle" type="button">EN</button><div class="version">VERSION  2.1</div></div>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">A LITTLE FRIEND ON YOUR SCREEN</div>
+<h1 data-i18n="heroTitle"><span class="gradient">让桌面</span><br/>多一位伙伴。</h1>
+<p class="lead" data-i18n="heroLead">DS Pet 是一款轻巧的 Android 桌面悬浮宠物。让可爱的蓝色小伙伴陪伴你的每一次滑动，在屏幕上自由漫步、互动和休息。</p>
+<div class="hero-actions"><a class="btn btn-primary" data-i18n="explore" href="#features" style="text-decoration:none">探索功能  ↗</a><a class="btn btn-ghost" data-i18n="viewPanel" href="#settings" style="text-decoration:none">查看控制面板</a></div>
+<div class="hero-note">ANDROID OVERLAY · FLOATING COMPANION · VERSION 2.1</div>
+</div>
+<div aria-label="DS Pet 桌面效果展示" class="showcase">
+<div class="window-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="window-label">MY DESKTOP / DS PET</span></div>
+<div class="desktop"><div class="desktop-grid"></div><div class="float-tag tag-left" data-i18n="littleCompanion">✦  YOUR LITTLE COMPANION</div><div class="pet-glow"></div><img alt="蓝色女仆风格的 DS Pet 动态宠物" class="desktop-pet animated-pet" data-frames="pet-03.png,pet-04.png,pet-05.png,pet-07.png" src="assets/pet-03.png"/><div class="float-tag tag-right"><span data-i18n="status">状态</span>  <b data-i18n="online">● 在线陪伴</b></div></div>
+<div class="desktop-bottom"><div class="live"><i></i> PET IS RUNNING</div><div class="mini-status"><span>12 FPS</span><span>FLOAT MODE</span></div></div>
+</div>
+</section>
+<section class="section" id="features">
+<div class="section-head"><div><div class="kicker">WHAT IT CAN DO</div><h2 data-i18n="featuresTitle">小小宠物，大大陪伴</h2></div><p class="section-desc" data-i18n="featuresDesc">根据原版 DS Pet 2.1 的功能与资源整理，呈现它的主要使用方式。</p></div>
+<div class="feature-grid">
+<article class="feature"><div class="feature-icon">⌁</div><h3 data-i18n="f1Title">全屏悬浮陪伴</h3><p data-i18n="f1Text">获得悬浮窗权限后，宠物可以显示在其他应用上方，成为桌面上的小伙伴。</p></article>
+<article class="feature"><div class="feature-icon">✥</div><h3 data-i18n="f2Title">自由拖动与互动</h3><p data-i18n="f2Text">可以把宠物拖到屏幕任意位置；点击宠物，它会四处走动、切换动作。</p></article>
+<article class="feature"><div class="feature-icon">◷</div><h3 data-i18n="f3Title">轻量动画表现</h3><p data-i18n="f3Text">内置多组逐帧动画，原版默认展示约 12 FPS，动画节奏由宠物表现控制。</p></article>
+<article class="feature"><div class="feature-icon">Ⅱ</div><h3 data-i18n="f4Title">长按停止</h3><p data-i18n="f4Text">长按正在运行的宠物即可停止，让桌面保持清爽。</p></article>
+<article class="feature"><div class="feature-icon">◐</div><h3 data-i18n="f5Title">主题与语言</h3><p data-i18n="f5Text">支持浅色、深色和跟随系统主题，也可在中文、英文及跟随系统之间切换。</p></article>
+<article class="feature"><div class="feature-icon">⚙</div><h3 data-i18n="f6Title">运行状态管理</h3><p data-i18n="f6Text">可管理悬浮权限、启动与停止宠物，并设置启动后的状态提示。</p></article>
+</div>
+</section>
+<section class="section" id="settings">
+<div class="section-head"><div><div class="kicker">CONTROL CENTER</div><h2 data-i18n="settingsTitle">简洁的控制面板</h2></div><p class="section-desc" data-i18n="settingsDesc">以下为网页中的静态界面示意，不会实际修改手机设置或启动 Android 悬浮服务。</p></div>
+<div class="settings-layout">
+<div class="settings-card">
+<div class="card-title"><h3 data-i18n="runSettings">运行设置</h3><span class="pill">PET CONTROL</span></div>
+<div class="setting-row"><div><div class="setting-name" data-i18n="overlayPermission">悬浮窗权限</div><div class="setting-sub" data-i18n="overlayDesc">允许宠物显示在其他应用上方</div></div><span class="pill" data-i18n="permissionInfo">权限说明</span></div>
+<div class="setting-row"><div><div class="setting-name" data-i18n="showStatus">启动后显示状态</div><div class="setting-sub" data-i18n="showStatusDesc">显示宠物运行状态提示</div></div><span class="switch"></span></div>
+<div class="setting-row"><div><div class="setting-name" data-i18n="animationFps">动画帧率</div><div class="setting-sub">Animation FPS · 12 FPS</div></div><div class="range"></div></div>
+<div class="setting-row"><div><div class="setting-name" data-i18n="appearance">外观</div><div class="setting-sub" data-i18n="appearanceDesc">宠物尺寸与显示效果</div></div><span style="color:#a9c3e4;font-size:11px">Appearance  ›</span></div>
+</div>
+<div class="preview-card">
+<div class="card-title"><h3 data-i18n="preferences">个性化偏好</h3><span class="pill">DISPLAY</span></div>
+<div class="setting-row"><div><div class="setting-name" data-i18n="themeMode">主题模式</div><div class="setting-sub">Theme</div></div><div class="theme-options"><i class="theme-swatch sw-dark"></i><i class="theme-swatch sw-light"></i></div></div>
+<div class="setting-row"><div><div class="setting-name" data-i18n="interfaceLanguage">界面语言</div><div class="setting-sub">Language</div></div><span style="color:#a9c3e4;font-size:11px">中文 / English  ›</span></div>
+<div class="preview-stage"><img alt="DS Pet 动态宠物外观预览" class="animated-pet" data-frames="pet-03.png,pet-04.png,pet-05.png,pet-07.png" src="assets/pet-03.png"/></div>
+<div class="preview-caption"><span>DS PET · BLUE MAID</span><span>ASSET PREVIEW / 2.1</span></div>
+</div>
+</div>
+</section>
+<section class="section" id="poses">
+<div class="section-head"><div><div class="kicker">PET MOMENTS</div><h2 data-i18n="galleryTitle">捕捉每一种可爱</h2></div><p class="section-desc" data-i18n="galleryDesc">来自 APK 内置的宠物动画素材，选取不同动作帧作为展示。</p></div>
+<div class="gallery">
+<div class="pose"><img alt="闭眼休息的宠物" src="assets/pet-00.png"/><strong data-i18n="poseRest">安静休息</strong><span>RESTING</span></div>
+<div class="pose"><img alt="开心的宠物" src="assets/pet-06.png"/><strong data-i18n="poseHappy">开心互动</strong><span>HAPPY</span></div>
+<div class="pose"><img alt="睡觉的宠物" src="assets/pet-08.png"/><strong data-i18n="poseSleep">进入梦乡</strong><span>SLEEPY</span></div>
+<div class="pose"><img alt="闪亮特效宠物" src="assets/pet-09.png"/><strong data-i18n="poseSparkle">闪亮时刻</strong><span>SPARKLE</span></div>
+</div>
+</section>
+</main>
+
+
+<footer class="footer"><b>DS PET  /  2.1</b><span data-i18n="footerNote">静态网页展示 · 基于用户提供的 DsPet APK 素材与功能信息制作</span><small class="legal-line">© 2025 lorelai · DS_pet · <a data-i18n="privacyLink" href="privacy.html?lang=zh">隐私政策</a></small></footer>
+</div>
+<script>
+const translations = {
+  zh: {
+    navFeatures:'功能特色',navSettings:'控制面板',navGallery:'宠物图鉴',privacyLink:'隐私政策',
+    privacyTitle:'隐私政策',privacyDesc:'了解 DS_pet 如何处理权限、设备内设置与个人信息。',
+    privacyIntro:'本隐私政策适用于 DS_pet 2.1。请阅读以下内容，了解应用的权限使用与数据处理方式。',
+    heroTitle:'<span class="gradient">让桌面</span><br>多一位伙伴。',
+    heroLead:'DS Pet 是一款轻巧的 Android 桌面悬浮宠物。让可爱的蓝色小伙伴陪伴你的每一次滑动，在屏幕上自由漫步、互动和休息。',
+    explore:'探索功能&nbsp; ↗',viewPanel:'查看控制面板',littleCompanion:'✦&nbsp; YOUR LITTLE COMPANION',status:'状态',online:'● 在线陪伴',
+    featuresTitle:'小小宠物，大大陪伴',featuresDesc:'根据原版 DS Pet 2.1 的功能与资源整理，呈现它的主要使用方式。',
+    f1Title:'全屏悬浮陪伴',f1Text:'获得悬浮窗权限后，宠物可以显示在其他应用上方，成为桌面上的小伙伴。',
+    f2Title:'自由拖动与互动',f2Text:'可以把宠物拖到屏幕任意位置；点击宠物，它会四处走动、切换动作。',
+    f3Title:'轻量动画表现',f3Text:'内置多组逐帧动画，原版默认展示约 12 FPS，动画节奏由宠物表现控制。',
+    f4Title:'长按停止',f4Text:'长按正在运行的宠物即可停止，让桌面保持清爽。',
+    f5Title:'主题与语言',f5Text:'支持浅色、深色和跟随系统主题，也可在中文、英文及跟随系统之间切换。',
+    f6Title:'运行状态管理',f6Text:'可管理悬浮权限、启动与停止宠物，并设置启动后的状态提示。',
+    settingsTitle:'简洁的控制面板',settingsDesc:'以下为网页中的静态界面示意，不会实际修改手机设置或启动 Android 悬浮服务。',
+    runSettings:'运行设置',overlayPermission:'悬浮窗权限',overlayDesc:'允许宠物显示在其他应用上方',permissionInfo:'权限说明',
+    showStatus:'启动后显示状态',showStatusDesc:'显示宠物运行状态提示',animationFps:'动画帧率',appearance:'外观',appearanceDesc:'宠物尺寸与显示效果',
+    preferences:'个性化偏好',themeMode:'主题模式',interfaceLanguage:'界面语言',galleryTitle:'捕捉每一种可爱',galleryDesc:'来自 APK 内置的宠物动画素材，选取不同动作帧作为展示。',
+    poseRest:'安静休息',poseHappy:'开心互动',poseSleep:'进入梦乡',poseSparkle:'闪亮时刻',footerNote:'静态网页展示 · 基于用户提供的 DsPet APK 素材与功能信息制作'
+  },
+  en: {
+    navFeatures:'Features',navSettings:'Control Panel',navGallery:'Pet Gallery',privacyLink:'Privacy Policy',
+    privacyTitle:'Privacy Policy',privacyDesc:'Learn how DS_pet handles permissions, on-device settings, and personal information.',
+    privacyIntro:'This Privacy Policy applies to DS_pet 2.1. Read below to learn about the app’s permissions and data practices.',
+    heroTitle:'<span class="gradient">A little</span><br>friend for your desktop.',
+    heroLead:'DS Pet is a lightweight floating companion for Android. Let this adorable blue friend keep you company as you swipe, wander around your screen, interact, and take a break.',
+    explore:'Explore Features&nbsp; ↗',viewPanel:'View Control Panel',littleCompanion:'✦&nbsp; YOUR LITTLE COMPANION',status:'Status',online:'● Here with you',
+    featuresTitle:'A Tiny Pet, A Lot of Company',featuresDesc:'An overview of the main features and assets found in the original DS Pet 2.1.',
+    f1Title:'Always-on-top Companion',f1Text:'With overlay permission, the pet can appear above other apps and keep you company across your screen.',
+    f2Title:'Drag & Interact',f2Text:'Drag the pet anywhere on the screen. Tap it to see it move around and switch animations.',
+    f3Title:'Lightweight Animation',f3Text:'Includes multiple frame-based animations. The original default display rate is approximately 12 FPS.',
+    f4Title:'Long-press to Stop',f4Text:'Long-press the active pet to stop it and keep your screen uncluttered.',
+    f5Title:'Themes & Languages',f5Text:'Supports light, dark, and system themes, as well as Chinese, English, and system language options.',
+    f6Title:'Runtime Controls',f6Text:'Manage overlay permission, start or stop the pet, and choose whether to show a status notification.',
+    settingsTitle:'A Simple Control Panel',settingsDesc:'This is a static webpage mockup. It does not change phone settings or start the Android overlay service.',
+    runSettings:'Runtime Settings',overlayPermission:'Overlay Permission',overlayDesc:'Allow the pet to appear above other apps',permissionInfo:'Permission Info',
+    showStatus:'Show Status on Launch',showStatusDesc:'Display the pet running status',animationFps:'Animation Frame Rate',appearance:'Appearance',appearanceDesc:'Pet size and display effects',
+    preferences:'Personalization',themeMode:'Theme Mode',interfaceLanguage:'Interface Language',galleryTitle:'Every Pose Has Its Charm',galleryDesc:'A selection of animation frames from the pet assets bundled in the APK.',
+    poseRest:'Resting',poseHappy:'Happy & Playful',poseSleep:'Sleeping',poseSparkle:'Sparkling',footerNote:'Static webpage showcase · Made with assets and feature information from the user-provided DS Pet APK'
+  }
+};
+let currentLanguage = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+function setLanguage(lang) {
+  currentLanguage = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const value = translations[lang][el.dataset.i18n];
+    if (value !== undefined) el.innerHTML = value;
+  });
+  const privacyLink = document.querySelector('[data-i18n="privacyLink"]');
+  if (privacyLink) privacyLink.href = `privacy.html?lang=${lang}`;
+  document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中文';
+  document.getElementById('langToggle').setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
+  document.title = lang === 'zh' ? 'DS Pet — 桌面悬浮宠物' : 'DS Pet — Desktop Companion';
+}
+document.getElementById('langToggle').addEventListener('click', () => setLanguage(currentLanguage === 'zh' ? 'en' : 'zh'));
+setLanguage('zh');
+
+// Play the bundled idle-pose frames as a lightweight frame animation.
+// Both showcase characters use the same sequence, while the CSS float adds gentle motion.
+document.querySelectorAll('.animated-pet').forEach((pet) => {
+  const frames = (pet.dataset.frames || '').split(',').filter(Boolean);
+  if (frames.length < 2) return;
+  let frameIndex = 0;
+  const advanceFrame = () => {
+    frameIndex = (frameIndex + 1) % frames.length;
+    const nextSrc = `assets/${frames[frameIndex]}`;
+    const preload = new Image();
+    preload.onload = () => { pet.src = nextSrc; };
+    preload.src = nextSrc;
+  };
+  window.setInterval(advanceFrame, 520);
+});
+</script>
+</body>
+</html>
