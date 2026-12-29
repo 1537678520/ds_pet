@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://pet.lorelai.cn"><b>🌐 官网 / 展示页</b></a> ·
+  <a href="https://github.com/1537678520/ds_pet"><b>🐙 GitHub 仓库</b></a> ·
   <a href="https://github.com/1537678520/ds_pet/releases/tag/v2.1"><b>⬇️ 下载 APK</b></a> ·
   <a href="https://pet.lorelai.cn/privacy.html">隐私政策</a>
 </p>
